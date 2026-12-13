@@ -3,70 +3,291 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ear.loc.cc</title>
-<meta name="description" content="ear.loc.cc is online.">
+<title>ear.loc.cc — notebook &amp; tool shelf</title>
+<meta name="description" content="ear.loc.cc: a personal homepage collecting notes, small tools and pointers worth keeping.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='15' font-weight='600' fill='%23fff' text-anchor='middle'%3Ee%3C/text%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #fafafa;
-    color: #111;
-    padding: 24px;
+  :root{
+    --bg:#fafafb;
+    --surface:#ffffff;
+    --surface-2:#f3f3f6;
+    --text:#12131a;
+    --muted:#5f636f;
+    --line:#e5e5ea;
+    --accent:#4a5bd7;
+    --accent-2:#8b5cf6;
+    --accent-soft:rgba(74,91,215,.10);
+    --shadow:0 1px 2px rgba(16,18,24,.05), 0 10px 28px -14px rgba(16,18,24,.20);
+    --radius:16px;
+    --max:1080px;
   }
-  @media (prefers-color-scheme: dark) {
-    body { background: #0d0d0d; color: #f1f1f1; }
-    .dot { background: #34d399 !important; }
-    .host { color: #f1f1f1 !important; }
-    .note { color: #8b8b8b !important; }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0b0f;
+      --surface:#12141a;
+      --surface-2:#191c23;
+      --text:#e9eaee;
+      --muted:#9aa0ad;
+      --line:#23262e;
+      --accent:#9aa6ff;
+      --accent-2:#c4a6ff;
+      --accent-soft:rgba(154,166,255,.12);
+      --shadow:0 1px 2px rgba(0,0,0,.45), 0 14px 34px -18px rgba(0,0,0,.85);
+    }
   }
-  main { text-align: center; max-width: 480px; }
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    margin-bottom: 28px;
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
   }
-  .dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, .16);
+  a{color:inherit;text-decoration:none}
+
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid var(--line);
   }
-  h1 {
-    font-size: clamp(28px, 7vw, 44px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin: 0 0 16px;
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+  .mark{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    color:#fff;font-size:13px;font-weight:700;
   }
-  .host { font-variant-ligatures: none; }
-  p.note {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #6b6b6b;
-    margin: 0;
+  .nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+  .nav ul a{display:inline-block;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--muted);transition:.18s ease}
+  .nav ul a:hover{color:var(--text);background:var(--surface-2)}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);background:var(--surface);padding:5px 11px;border-radius:999px;
   }
-  footer {
-    margin-top: 40px;
-    font-size: 12px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #a0a0a0;
+  .live{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
+
+  .hero{padding:84px 0 56px;position:relative;overflow:hidden}
+  .hero:before{
+    content:"";position:absolute;inset:-50% 45% 30% -15%;pointer-events:none;
+    background:radial-gradient(closest-side, var(--accent-soft), transparent 72%);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:6px 13px;box-shadow:var(--shadow);
+  }
+  h1{
+    margin:22px 0 18px;font-weight:680;letter-spacing:-.032em;
+    font-size:clamp(34px,6vw,58px);line-height:1.07;max-width:20ch;
+  }
+  .grad{
+    background:linear-gradient(100deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin:0;max-width:58ch;color:var(--muted);font-size:clamp(16px,2.2vw,19px)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;
+    font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);
+    box-shadow:var(--shadow);transition:.18s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  section{padding:54px 0}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+  h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.02em;margin:0 0 26px;font-weight:660}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
+    transition:.2s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 38%, var(--line))}
+  .icon{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);margin-bottom:6px;
+  }
+  .icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:0;font-size:16.5px;font-weight:640;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+  .tag{font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:3px 9px}
+
+  /* list of links */
+  .rows{display:grid;gap:10px;margin-top:26px}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);
+    transition:.18s ease;
+  }
+  .row:hover{border-color:color-mix(in srgb, var(--accent) 38%, var(--line));transform:translateX(2px)}
+  .row strong{display:block;font-size:15px;font-weight:620}
+  .row small{color:var(--muted);font-size:13.5px}
+  .arrow{color:var(--muted);font-size:18px;line-height:1}
+
+  .about{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:start;
+    background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    padding:32px;box-shadow:var(--shadow);
+  }
+  .about p{margin:0 0 14px;color:var(--muted)}
+  .about p:last-child{margin-bottom:0}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .facts li{display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .facts li:last-child{border-bottom:0;padding-bottom:0}
+  .facts span:first-child{color:var(--muted)}
+  .facts span:last-child{font-weight:600;text-align:right}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot a{transition:.18s}
+  .foot a:hover{color:var(--text)}
+  .foot nav{display:flex;gap:18px}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .about{grid-template-columns:1fr;padding:26px}
+  }
+  @media (max-width:620px){
+    .nav ul{display:none}
+    .hero{padding:60px 0 40px}
+    .grid{grid-template-columns:1fr}
+    section{padding:42px 0}
   }
 </style>
 </head>
 <body>
-  <main>
-    <div class="status"><span class="dot" aria-hidden="true"></span> Online</div>
-    <h1><span class="host">ear.loc.cc</span></h1>
-    <p class="note">The domain is up and serving this page.</p>
-    <footer>Served by GitHub Pages</footer>
-  </main>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">e</span> ear.loc.cc</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#shelf">Shelf</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <span class="badge"><span class="live"></span> Online</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">Personal homepage · GitHub Pages</span>
+    <h1>A notebook with a <span class="grad">tool shelf</span> attached.</h1>
+    <p class="lede">
+      ear.loc.cc collects the things I keep reaching for: short notes that answer a question
+      once, small utilities that solve one annoyance, and links to work that lives elsewhere.
+      Everything here is a static page — fast, quiet, and readable without JavaScript.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#shelf">Open the shelf</a>
+      <a class="btn" href="#about">About this page</a>
+    </div>
+  </div>
+
+  <section id="shelf">
+    <div class="wrap">
+      <p class="kicker">The shelf</p>
+      <div class="section-head">
+        <h2>Three drawers, nothing else</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+          </div>
+          <h3>Index</h3>
+          <p>Where everything is, in one list. Start here if you are looking for a specific page.</p>
+          <div class="meta"><span class="tag">directory</span><span class="tag">one page</span></div>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5"/></svg>
+          </div>
+          <h3>Notes</h3>
+          <p>Answers to questions I had once and would rather not research twice.</p>
+          <div class="meta"><span class="tag">plain text</span><span class="tag">growing</span></div>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 15V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M9 12h6"/></svg>
+          </div>
+          <h3>Tools</h3>
+          <p>Single-file utilities: convert, clean up, compare. They run locally and upload nothing.</p>
+          <div class="meta"><span class="tag">in-browser</span><span class="tag">no upload</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="wrap">
+      <p class="kicker">Recently added</p>
+      <h2>What is on the shelf right now</h2>
+      <div class="rows">
+        <div class="row">
+          <div><strong>Custom domain on GitHub Pages</strong><small>Four A records, one CNAME file, and the parts that actually break.</small></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="row">
+          <div><strong>Static sites without a build step</strong><small>When one HTML file is more maintainable than a framework.</small></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <div class="row">
+          <div><strong>Keeping DNS tidy</strong><small>Notes on records that outlive the project they were made for.</small></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h2>The boring details</h2>
+      <div class="about">
+        <div>
+          <p>
+            This page is deliberately small. One repository, one HTML file, CSS kept inline so
+            there is no asset pipeline to rebuild in a year. Dark mode follows the system setting.
+          </p>
+          <p>
+            It is served from GitHub Pages under its own domain. If something here is useful to
+            you, take it — that is why it is in the open.
+          </p>
+        </div>
+        <ul class="facts">
+          <li><span>Domain</span><span>ear.loc.cc</span></li>
+          <li><span>Hosting</span><span>GitHub Pages</span></li>
+          <li><span>Stack</span><span>Static HTML + CSS</span></li>
+          <li><span>Cookies</span><span>None</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y">2026</span> ear.loc.cc</span>
+    <nav aria-label="Footer">
+      <a href="#top">Top</a>
+      <a href="#shelf">Shelf</a>
+      <a href="#notes">Notes</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
